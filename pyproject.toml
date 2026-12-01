@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vidkit"
+version = "0.1.0"
+description = "Renders driver training videos in English and Nigerian Pidgin."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "manim==0.22.1",
+    "pyyaml==6.0.4",
+    "pillow==13.0.0",
+    "numpy==2.5.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+voice = ["piper-tts==1.8.0"]
+
+[project.scripts]
+vidkit = "vidkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["engine"]
+addopts = "-m 'not slow'"
+markers = ["slow: slow tests (real renders); skipped by default, run them with: pytest -m slow"]
+filterwarnings = [
+    # pydub (voice tools) imports audioop, deprecated in Python 3.12. Not ours to fix.
+    "ignore:'audioop' is deprecated:DeprecationWarning",
+]

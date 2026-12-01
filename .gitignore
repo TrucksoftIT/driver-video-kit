@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.superpowers/
+videos/
+.voice_cache/
+spikes/voice/out/
+spikes/voice/.venv/
+spikes/voice/models/
+# Reference stills and pilot output: the creator's frames, never shipped.
+formats/*/study/
+# Manim writes its text cache here when text is drawn outside a render.
+media/

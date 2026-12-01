@@ -1,0 +1,38 @@
+title: Joining the expressway safely
+format: test-format
+layout: straight
+lanes: 3
+vehicles:
+  - id: hero
+    type: car
+    start: left_edge
+    lane: 1
+  - traffic: medium
+    speed_kmh: 80
+    seed: 7
+beats:
+  - line: hook
+    at: 0.0
+    actions:
+      - vehicle: hero
+        do: cruise
+    caption:
+      en: Do not stop here
+      pcm: No stop for here
+    tag:
+      on: hero
+      text:
+        en: You
+        pcm: You
+    highlight: middle
+  - line: merge
+    actions:
+      # cruise, not merge: the straight layout has no slip road (vidkit check simulates it)
+      - vehicle: hero
+        do: cruise
+        speed_kmh: 70
+    arrow:
+      type: arrow
+      label:
+        en: Match speed
+        pcm: Match speed

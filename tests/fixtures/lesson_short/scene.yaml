@@ -1,0 +1,60 @@
+title: Six second render test
+format: test-format
+layout: straight
+lanes: 2
+vehicles:
+  - id: hero
+    type: car
+    colour: hero
+    start: left_edge
+    lane: 1
+  - id: lead
+    type: car
+    start: left_edge
+    lane: 2
+  - traffic: light
+    speed_kmh: 60
+    seed: 3
+beats:
+  - line: hook
+    actions:
+      - vehicle: hero
+        do: cruise
+    caption:
+      en: Do not stop on the slip road
+      pcm: No stop for slip road
+    tag:
+      on: hero
+      text:
+        en: You
+        pcm: You
+    highlight: middle
+    speed_tag:
+      on: hero
+  - line: merge
+    at: 0.5
+    caption:
+      en: Pay ₦500 & don't <stop>
+      pcm: Pay ₦500 & no <stop> 100%
+    tag:
+      on: lead
+      text:
+        en: "Lane 2"
+        pcm: "Lane 2"
+    arrow:
+      on: hero
+      dx: 18
+      dy: 3.5
+      label:
+        en: Look first
+        pcm: Look first
+    gap_bracket:
+      a: hero
+      b: lead
+      label:
+        en: 2 seconds
+        pcm: 2 seconds
+    tick:
+      on: hero
+    cross:
+      at: [70, -5.25]

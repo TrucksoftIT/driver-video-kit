@@ -1,0 +1,17 @@
+"""Kit for the {{name}} format. It must define KIT.
+
+Model: tests/fixtures/test_format/kit.py. Units are metres. Write only the blocks this format needs.
+"""
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+# Each layout offers: lane_counts, starts, highlights, lane_paths(lanes), draw(style, lanes).
+LAYOUTS: dict = {}
+
+KIT = SimpleNamespace(
+    layouts=LAYOUTS,
+    vehicle_types={"car": 4.5},
+    actions={"cruise", "follow", "brake", "stop", "change_lane", "merge", "exit"},
+    extras={"arrow", "gap_bracket", "speed_tag", "tick", "cross"},
+)

@@ -1,0 +1,34 @@
+title: Smoke test lesson
+format: smoke-format
+layout: straight
+lanes: 2
+vehicles:
+  - id: hero
+    type: car
+    start: left_edge
+    lane: 1
+beats:
+  - line: intro
+    at: 0.0
+    actions:
+      - vehicle: hero
+        do: cruise
+        speed_kmh: 60
+    caption:
+      en: Smoke test
+      pcm: Smoke test
+  - line: middle
+    actions:
+      - vehicle: hero
+        do: cruise
+        speed_kmh: 60
+    tag:
+      on: hero
+      text:
+        en: You
+        pcm: You
+  - line: end
+    actions:
+      - vehicle: hero
+        do: cruise
+        speed_kmh: 60

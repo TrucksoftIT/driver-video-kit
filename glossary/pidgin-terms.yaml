@@ -1,0 +1,11 @@
+# Pidgin terms used in driver training lessons. Starts empty. Terms are added only through lessons.
+#
+# Each entry is one item in a list:
+#
+#   - term: slip road                      # the English word or phrase
+#     pcm: "road wey dey join main road"   # how the Pidgin script says it
+#     status: proposed                     # proposed (Claude suggested it) or approved (a Pidgin speaker agreed)
+#     approved_by: null                    # the speaker's name once approved; required when status is approved
+#
+# Claude adds new terms as "proposed". A Pidgin speaker changes them to "approved" and writes their name.
+[]

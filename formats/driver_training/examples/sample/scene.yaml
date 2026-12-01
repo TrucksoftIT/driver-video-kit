@@ -1,0 +1,45 @@
+# Format sample: shows the look only. It makes no road-rule claims.
+# One idea per beat. The orange articulated truck joins 70 km/h light traffic from the slip road.
+title: Driver training sample
+format: driver_training
+layout: straight_road_with_slip_road
+lanes: 2
+vehicles:
+  - id: hero
+    type: articulated_truck
+    colour: hero
+    start: slip_road
+  - id: bus
+    type: danfo
+    colour: traffic_2
+    start: left_edge
+    lane: 2
+  - traffic: light
+    speed_kmh: 70
+    seed: 4
+beats:
+  - line: intro
+    actions:
+      - vehicle: hero
+        do: cruise
+        speed_kmh: 70
+    caption:
+      en: Sample scene
+      pcm: Sample scene
+    tag:
+      on: bus
+      text:
+        en: danfo
+        pcm: danfo
+  - line: join
+    actions:
+      - vehicle: hero
+        do: merge
+    caption:
+      en: Joining the main road
+      pcm: E dey join the main road
+    highlight: merge_zone
+  - line: end
+    caption:
+      en: End of sample
+      pcm: End of sample

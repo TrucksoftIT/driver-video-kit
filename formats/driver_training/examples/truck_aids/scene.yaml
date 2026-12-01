@@ -1,0 +1,53 @@
+# Format sample: shows the two truck teaching aids. It makes no road-rule claims.
+# The blind spot zones are an illustration. The 20 metres is a made-up sample number:
+# in a real lesson, metres must come from the lesson content.
+title: Driver training truck aids sample
+format: driver_training
+layout: straight_road
+lanes: 3
+vehicles:
+  - id: hero
+    type: articulated_truck
+    colour: hero
+    start: left_edge
+    lane: 2
+  - id: car
+    type: car
+    colour: traffic_1
+    start: left_edge
+    lane: 1
+beats:
+  - line: intro
+    actions:
+      - vehicle: hero
+        do: brake
+        to_kmh: 15
+      - vehicle: car
+        do: brake
+        to_kmh: 16
+    caption:
+      en: Two teaching aids
+      pcm: Two teaching aids
+  - line: stop
+    caption:
+      en: A sample distance
+      pcm: Sample distance
+    stopping_distance:
+      on: hero
+      metres: 20
+      label:
+        en: sample 20 m
+        pcm: sample 20 m
+  - line: blind
+    caption:
+      en: Blind spots
+      pcm: Blind spots
+    blind_spots:
+      on: hero
+      label:
+        en: blind spots
+        pcm: blind spots
+  - line: end
+    caption:
+      en: End of sample
+      pcm: End of sample

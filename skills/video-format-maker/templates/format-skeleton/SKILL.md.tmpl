@@ -1,0 +1,28 @@
+---
+name: {{name}}-video
+description: Use when making a {{purpose}} video in the {{name}} format from a lesson (script.md and scene.yaml). Checks the lesson, makes the voice, renders the video and a frame sheet.
+---
+
+# {{title}} videos ({{name}} format)
+
+Fixed look: `formats/{{name}}/STYLE_GUIDE.md` and `formats/{{name}}/style.toml`. Do not change them while
+making a lesson.
+
+## Inputs
+
+A lesson folder with `script.md` (lines with `en:` and `pcm:` text) and `scene.yaml` (beats tied to those
+lines). The person supplies the content. Never invent facts or rules.
+
+## Steps
+
+1. Check: `vidkit check <lesson> --format formats/{{name}}`. Fix every problem it lists.
+2. Voice test: `vidkit voice <lesson> --format formats/{{name}} --lang en`
+3. Draft: `vidkit render <lesson> --format formats/{{name}} --lang en --draft`
+4. Look: `vidkit frames <video>`. Read the sheet. Fix, then repeat from step 1.
+5. Final: `vidkit render <lesson> --format formats/{{name}}`
+
+## Rules
+
+- Same style every time. Use only the blocks in `formats/{{name}}/kit/`.
+- Pidgin text needs a named reviewer in `pcm_approved_by` before a final render.
+- Plain English, short sentences, no em dashes.

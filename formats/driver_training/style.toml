@@ -1,0 +1,85 @@
+# style.toml: the fixed look and limits of the driver_training format.
+# Paths are relative to the folder that holds this file.
+# Colours were measured from three low-resolution reference stills (see STYLE_GUIDE.md).
+#
+# name                  short name of the format
+# [video]               final size and frame rate
+# [draft]               smaller size used for quick draft renders
+# [colours]             named colours, as "#RRGGBB"
+# [text] font           font file (checked later by the renderer, not here)
+# [text] caption_max_words / tag_max_words
+#                       most words allowed per caption or tag, per language
+#                       (en = English, pcm = Nigerian Pidgin)
+# [limits]              most captions, tags and highlight boxes on screen at once
+# [length]              video length in seconds: min and max are the target
+#                       range, cap is the hard stop
+# [audio] line_gap      silence between spoken lines, in seconds
+# [audio.voice.<lang>]  voice settings for each language: engine and speaker
+# [audio] music         optional music file; leave out for no music
+# [audio] music_volume_db  music level in dB (negative is quieter)
+name = "driver_training"
+
+[video]
+width = 1920
+height = 1080
+fps = 30
+
+[draft]
+width = 1280
+height = 720
+
+[colours]
+# Road and verge
+road = "#7D848C"
+verge = "#B3C58B"
+line = "#F2F4F5"
+tree = "#87A162"
+tree_light = "#9DB878"
+# Vehicles: one orange hero, three traffic colours (background traffic uses traffic_1)
+hero = "#EE873A"
+traffic_1 = "#F4F3EE"
+traffic_2 = "#2E3940"
+traffic_3 = "#B4BAC0"
+# Callouts
+card = "#F5F2EB"
+card_text = "#363B3E"
+text = "#363B3E"
+callout = "#F5F2EB"
+highlight = "#E3C07A"
+
+[text]
+# Inter Bold (SIL Open Font License, assets/fonts/OFL.txt). The engine draws all text bold
+# from this one file. Inter Regular is kept beside it in case a later engine uses two weights.
+font = "assets/fonts/Inter-Bold.ttf"
+
+[text.caption_max_words]
+en = 7
+pcm = 9
+
+[text.tag_max_words]
+en = 3
+pcm = 4
+
+[limits]
+max_captions = 1
+max_tags = 2
+max_highlights = 1
+
+[length]
+min = 60
+max = 120
+cap = 180
+
+[audio]
+line_gap = 0.3
+music_volume_db = -22.0
+
+# Shipped voices (spikes/voice/DECISION.md): Piper for English, a person's recordings for Pidgin.
+# Golden frames always render with the silent voice, so they do not depend on these.
+[audio.voice.en]
+engine = "piper"
+speaker = "en_US-ljspeech-high"
+
+[audio.voice.pcm]
+engine = "recorded"
+speaker = "person"

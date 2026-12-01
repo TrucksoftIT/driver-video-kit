@@ -1,0 +1,68 @@
+# style.toml: the fixed look and limits of one video format.
+# Copy this file into a new format folder and change the values.
+# Paths are relative to the folder that holds this file.
+#
+# name                  short name of the format
+# [video]               final size and frame rate
+# [draft]               smaller size used for quick draft renders
+# [colours]             named colours, as "#RRGGBB"
+# [text] font           font file (checked later by the renderer, not here)
+# [text] caption_max_words / tag_max_words
+#                       most words allowed per caption or tag, per language
+#                       (en = English, pcm = Nigerian Pidgin)
+# [limits]              most captions, tags and highlight boxes on screen at once
+# [length]              video length in seconds: min and max are the target
+#                       range, cap is the hard stop
+# [audio] line_gap      silence between spoken lines, in seconds
+# [audio.voice.<lang>]  voice settings for each language: engine and speaker
+# [audio] music         optional music file; leave out for no music
+# [audio] music_volume_db  music level in dB (negative is quieter)
+name = "{{name}}"
+
+[video]
+width = {{width}}
+height = {{height}}
+fps = 30
+
+[draft]
+width = {{draft_width}}
+height = {{draft_height}}
+
+[colours]
+# Measured from the reference (study/measure.json). Add the names your kit uses.
+road = "{{colour_road}}"
+hero = "{{colour_hero}}"
+text = "{{colour_text}}"
+
+[text]
+font = "fonts/{{font_file}}"
+
+[text.caption_max_words]
+en = 7
+pcm = 9
+
+[text.tag_max_words]
+en = 3
+pcm = 4
+
+[limits]
+max_captions = 1
+max_tags = 2
+max_highlights = 1
+
+[length]
+min = {{length_min}}
+max = {{length_max}}
+cap = {{length_cap}}
+
+[audio]
+line_gap = 0.3
+music_volume_db = -22.0
+
+[audio.voice.en]
+engine = "{{voice_engine_en}}"
+speaker = "default"
+
+[audio.voice.pcm]
+engine = "{{voice_engine_pcm}}"
+speaker = "default"
